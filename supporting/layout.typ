@@ -167,7 +167,7 @@
   text(font: 字体集(fonts).宋体, size: 10.5pt, fill: luma(90), 文字),
 )
 
-#let 下划线() = place(bottom + left, line(length: 100%, stroke: 0.5pt))
+#let 下划线(dy: 3.5pt) = place(bottom + left, dy: dy, line(length: 100%, stroke: 0.5pt))
 
 #let 填写行(
   label,

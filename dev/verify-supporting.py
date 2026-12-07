@@ -159,6 +159,40 @@ def check_form_lines(doc: fitz.Document) -> int:
     return drawings
 
 
+def check_underline_clearance(doc: fitz.Document) -> None:
+    """检查填空横线不压住或穿过同行文字（须位于基线下方、汉字字面下缘之外）。"""
+    for page_index, page in enumerate(doc, start=1):
+        lines: list[tuple[float, float, float]] = []
+        for drawing in page.get_drawings():
+            items = drawing.get("items", ())
+            if len(items) != 1 or items[0][0] != "l":
+                continue
+            p1, p2 = items[0][1], items[0][2]
+            if abs(p1.y - p2.y) <= 0.5 and abs(p2.x - p1.x) >= 20.0:
+                lines.append((min(p1.x, p2.x), max(p1.x, p2.x), (p1.y + p2.y) / 2))
+        if not lines:
+            continue
+        for block in page.get_text("dict")["blocks"]:
+            if block.get("type") != 0:
+                continue
+            for text_line in block.get("lines", ()):
+                for span in text_line.get("spans", ()):
+                    if not span.get("text", "").strip():
+                        continue
+                    x0, _, x1, _ = span["bbox"]
+                    baseline = span["origin"][1]
+                    size = span["size"]
+                    min_clearance = size * 0.14
+                    for lx0, lx1, ly in lines:
+                        if min(x1, lx1) - max(x0, lx0) <= 2.0:
+                            continue
+                        if baseline - size * 0.6 <= ly <= baseline + min_clearance:
+                            raise ValueError(
+                                f"第 {page_index} 页横线（y={ly:.2f}bp）与文字“{span['text'].strip()}”"
+                                f"（基线 y={baseline:.2f}bp，字号 {size:.1f}pt）重叠或间距不足"
+                            )
+
+
 def verify(path: Path, kind: str, graduate: str, degree: str) -> None:
     if not path.is_file():
         raise ValueError(f"找不到 PDF：{path}")
@@ -231,6 +265,7 @@ def verify(path: Path, kind: str, graduate: str, degree: str) -> None:
         raise ValueError(f"未知 kind：{kind}")
 
     check_page_geometry(doc, margin_x, margin_y)
+    check_underline_clearance(doc)
     body_spans, exact_20 = check_body_metrics(doc)
     drawings = check_form_lines(doc) if kind != "course-report" else 0
     print(

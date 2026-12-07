@@ -209,6 +209,32 @@ def main() -> int:
         if wrong_margin.returncode == 0:
             raise RuntimeError("负向测试失败：越过 A4 页边距仍然通过")
         print("负向测试：A4 页边距越界被拒绝")
+
+        # 负向测试：把填空横线偏移改回 0pt，确认文字与横线重叠会被检出。
+        layout_path = payload / "supporting/layout.typ"
+        original_layout = layout_path.read_text(encoding="utf-8")
+        broken_layout = re.sub(
+            r"#let 下划线\(dy:\s*[^)]+\)",
+            "#let 下划线(dy: 0pt)",
+            original_layout,
+            count=1,
+        )
+        if broken_layout == original_layout:
+            raise RuntimeError("负向测试注入失败：未能替换 supporting/layout.typ 中的下划线偏移")
+        try:
+            layout_path.write_text(broken_layout, encoding="utf-8")
+            bad_underline_pdf = temp / "bad-underline.pdf"
+            compile_pdf("examples/proposal-thesis.typ", bad_underline_pdf, env)
+        finally:
+            layout_path.write_text(original_layout, encoding="utf-8")
+        bad_underline = run(
+            [PYTHON, "dev/verify-supporting.py", os.fspath(bad_underline_pdf),
+             "--kind", "proposal", "--graduate", "master", "--degree", "academic"],
+            env=env,
+        )
+        if bad_underline.returncode == 0:
+            raise RuntimeError("负向测试失败：横线与文字重叠仍然通过")
+        print("负向测试：填空横线与文字重叠被拒绝")
     print("配套材料验收通过：四类研究生 × 开题/中期、两类本科表、课程报告及失败注入全部通过")
     return 0
 
