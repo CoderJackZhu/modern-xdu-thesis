@@ -7,9 +7,11 @@
 **本模板不是学校官方发布**，版式数值以学校发布的 Word / LaTeX 模板及配套规范为准；与官方模板存在差异的地方
 逐条列在[「与官方模板的差异」](#与官方模板的差异)。
 
-| 硕士（学术 / 专业学位） | 本科毕业设计（论文） |
+| 硕士（学术 / 专业学位） | 博士（学术 / 专业学位） |
 |---|---|
-| ![硕士预览：封面 / 目录 / 正文](https://raw.githubusercontent.com/CoderJackZhu/modern-xdu-thesis/053e54ad89df3c4ef4008435e24f7650d97c8f00/docs/images/preview.png) | ![本科预览：封面 / 目录 / 正文](https://raw.githubusercontent.com/CoderJackZhu/modern-xdu-thesis/053e54ad89df3c4ef4008435e24f7650d97c8f00/docs/images/preview-bachelor.png) |
+| ![硕士预览：封面 / 目录 / 正文](https://raw.githubusercontent.com/CoderJackZhu/modern-xdu-thesis/main/docs/images/preview.png) | ![博士预览：封面 / 中文题名页 / 英文题名页](https://raw.githubusercontent.com/CoderJackZhu/modern-xdu-thesis/main/docs/images/preview-doctor.png) |
+| **本科毕业设计（论文）** | **配套材料（开题 / 中期 / 课程实验报告）** |
+| ![本科预览：封面 / 目录 / 正文](https://raw.githubusercontent.com/CoderJackZhu/modern-xdu-thesis/main/docs/images/preview-bachelor.png) | ![配套材料预览：研究生开题 / 本科开题 / 课程实验报告](https://raw.githubusercontent.com/CoderJackZhu/modern-xdu-thesis/main/docs/images/preview-supporting.png) |
 
 ## 特性
 
@@ -243,22 +245,23 @@ Doctor of Philosophy（学术）、工程博士 / Doctor of Engineering（专业
 本科正文一级标题只写 `= 引言`，模板自动生成“第一章 引言”；附录连续调用
 `appendix(...)`，会生成“附录 A / B / C”及图 A1、表 B2、式 (C-3)。
 
-## 硕士配置论文信息
+## 硕士 / 博士配置论文信息
 
-打开 `template/thesis.typ`，把 `documentclass(...)` 里的 `info` 换成你自己的信息：
+打开 `template/thesis.typ`（博士见 `examples/doctor-thesis.typ`），把 `documentclass(...)` 里的 `info` 换成你自己的信息：
 
 | 字段 | 说明 |
 |---|---|
 | `title` / `title-en` | 中英文题目，多行写成数组 `("第一行", "第二行")` |
 | `author` / `author-en` | 姓名 / 拼音 |
 | `discipline` / `subdiscipline` | 一级学科 / 二级学科（学术学位） |
-| `domain` | 领域（专业学位） |
-| `degree-name` | 学位名称，如 `"电子信息硕士"` |
-| `supervisor` | 导师，`("李四", "教授")` |
-| `enterprise-supervisor` | 企业导师，仅专业学位使用；学术学位填 `(none, none)` |
+| `discipline-en` | 学科英文名（学术学位英文题名页，博士与硕士共用） |
+| `domain` / `category-en` | 领域（专业学位中文题名页）/ 学位类别英文（专业博士英文题名页） |
+| `degree-name` / `degree-name-en` | 中英文学位名称，如 `"电子信息硕士"`、`"工程博士"` / `"Doctor of Engineering"` |
+| `supervisor` / `supervisor-en` | 导师，`("李四", "教授")` / `("Li Si", "Professor")` |
+| `enterprise-supervisor` / `enterprise-supervisor-en` | 企业导师，仅专业学位使用；学术学位填 `(none, none)`（专业博士中英文须同时填写或同时省略） |
 | `department` | 学院 |
 | `submit-date` | 提交日期，`(year: 2025, month: 6)` |
-| `school-code` / `clc` / `student-id` / `secret-level` | 题名页左上角信息栏（西电代码 `10701`） |
+| `school-code` / `clc` / `student-id` / `secret-level` | 题名页左上角 / 右上角信息栏（西电代码 `10701`） |
 | `abstract` / `keywords` | 中文摘要与关键词 |
 | `abstract-en` / `keywords-en` | 英文摘要与关键词 |
 | `notation` | 符号对照表，如 `(("α", "路径损耗指数"), ("β", "衰减系数"))` |
