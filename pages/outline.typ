@@ -12,7 +12,8 @@
 // 机制（Typst 0.15 实测）：
 //   - 定制走 `show outline.entry`；`outline()` 本身没有 entry 参数
 //   - outline.entry 的字段只有 level / element / fill
-//   - 页码用 `numbering(loc.page-numbering(), loc.page())`，自动区分前置罗马与正文阿拉伯；
+//   - 页码用 `numbering(loc.page-numbering(), counter(page).at(loc).first())`，
+//     取印刷页码（逻辑页计数器）而非物理页序号 `loc.page()`，自动区分前置罗马与正文阿拉伯；
 //     `page-numbering()` 可能为 none（某些页未设页码），此时退回阿拉伯数字
 //   - 宋体字体链本身是 TNR-for-latin，节号 `1.1` 会自动落在 TNR（与官方一致）
 //
@@ -68,7 +69,13 @@
     let lv = calc.min(it.level, depth)
     let loc = it.element.location()
     let 编号方式 = loc.page-numbering()
-    let 页码 = if 编号方式 == none { str(loc.page()) } else { numbering(编号方式, loc.page()) }
+    let 页号 = counter(page).at(loc).first()
+    let 页码 = if 编号方式 == none { str(页号) } else { numbering(编号方式, 页号) }
+    let 编号 = if lv >= 2 and it.element.numbering != none {
+      numbering(it.element.numbering, ..counter(heading).at(loc))
+    } else {
+      none
+    }
     // 目录只复用标题文字；标题中的脚注应留在正文标题处一次。
     let 条目内容 = 去除脚注(it.element.body)
 
@@ -80,6 +87,8 @@
       // 一级用黑体、其余宋体（格式规格 §2.2）
       if lv == 1 {
         text(font: 字体集.黑体, 条目内容)
+      } else if 编号 != none {
+        text(font: 字体集.宋体, [#编号#h(0.5em)#条目内容])
       } else {
         text(font: 字体集.宋体, 条目内容)
       },

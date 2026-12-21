@@ -145,7 +145,8 @@
     let lv = calc.min(it.level, depth)
     let loc = it.element.location()
     let 编号方式 = loc.page-numbering()
-    let 页码 = if 编号方式 == none { str(loc.page()) } else { numbering(编号方式, loc.page()) }
+    let 页号 = counter(page).at(loc).first()
+    let 页码 = if 编号方式 == none { str(页号) } else { numbering(编号方式, 页号) }
     let nums = counter(heading).at(loc)
     // 只有真正带编号的标题才加章号/节号：附录、参考文献、致谢等后置部分
     // 的标题以 numbering: none 登记，目录条目必须与页面一致，不加任何编号。

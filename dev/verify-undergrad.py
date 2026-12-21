@@ -201,6 +201,15 @@ def main() -> int:
                 if re.search(r"第[一二三四五六七八九十]+章\s*" + kw, line):
                     bad_entries.append(line.strip()[:24])
         check("目录后置条目无章号", not bad_entries, "；".join(bad_entries))
+        toc_lines = doc[6].get_text().splitlines() if len(doc) > 6 else []
+        ch1_toc = next(
+            (line.strip() for line in toc_lines if "第一章" in line),
+            "",
+        )
+        if ch1_toc:
+            m = re.search(r"(\d+)\s*$", ch1_toc)
+            check("目录第一章页码为 1（印刷页码）", bool(m and m.group(1) == "1"),
+                  f"实测目录行：{ch1_toc}")
 
         # 封面填写横线共 8 条：班级/学号 2 条（146.0~174.8mm）+ 题目 2 条与
         # 字段 4 条（82.1~166.8mm）。官方封面实测同此。

@@ -96,8 +96,13 @@ def main(pdf):
                 # 无对应内容时跳过：目录的二/三级条目需要正文编号标题，
                 # 索引条目需要正文里真的有图/表
                 if 标题 == "目录":
-                    有内容 = any(s["t"].startswith("1.") and s["size"] == 12 for s in 页内)
-                    原因 = "该 PDF 无编号标题"
+                    # 按正文是否存在对应节标题来判断，不能只看目录页自身，
+                    # 否则目录丢失节号时会被误跳过（假绿）。
+                    有内容 = any(
+                        s["p"] != 页 and s["t"].startswith(kw) and s["size"] >= 13.5
+                        for s in spans
+                    )
+                    原因 = "该 PDF 正文无对应编号标题"
                 else:
                     有内容 = any(abs(s["y"] - 61.12) <= 1.0 and s["size"] == 12 for s in 页内)
                     原因 = "该 PDF 无图/表条目"
@@ -148,6 +153,22 @@ def main(pdf):
             print(f"目录页码右边界：官方 185.00，实测 max={max(右界):.2f} "
                   f"{'✅' if abs(max(右界) - 185.0) <= 2 else '❌'}")
             bad += 0 if abs(max(右界) - 185.0) <= 2 else 1
+            checked += 1
+        # 目录条目应显示印刷页码（逻辑页计数器），而非物理页序号。
+        目录行 = [s for s in spans if s["p"] == 目录页 and s["size"] == 12]
+        for 名称, 期望页码 in (("摘要", "I"), ("第一章", "1")):
+            标题项 = next((s for s in 目录行 if s["t"].startswith(名称) and s["x"] < 80), None)
+            if 标题项 is None:
+                continue
+            同行右侧 = sorted(
+                (s for s in 目录行 if abs(s["y"] - 标题项["y"]) <= 1.0 and s["x1"] > 150),
+                key=lambda s: s["x1"],
+            )
+            m = re.search(r"([0-9IVXLC]+)\s*$", 同行右侧[-1]["t"]) if 同行右侧 else None
+            实测 = m.group(1) if m else "缺失"
+            ok = 实测 == 期望页码
+            print(f"目录页码（{名称}）：期望 {期望页码}，实测 {实测} {'✅' if ok else '❌'}")
+            bad += 0 if ok else 1
             checked += 1
     print(f"\n不合格：{bad} / {checked}")
     return 1 if bad else 0
