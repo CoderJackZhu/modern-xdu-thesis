@@ -33,7 +33,7 @@ def main() -> int:
         write(root / "typst.toml", """\
 [package]
 name = "release-scan-test"
-version = "0.3.2"
+version = "0.3.3"
 entrypoint = "lib.typ"
 exclude = ["docs", "dev"]
 """)

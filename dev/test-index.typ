@@ -4,6 +4,7 @@
 #let (
   doc, cover, title-cn, title-en, declaration, abstract, abstract-en,
   list-of-figures, list-of-tables, notation, abbreviations, outline-page,
+  mainmatter,
 ) = documentclass(
   degree: "professional",
   info: (
@@ -47,15 +48,16 @@
 
 #pagebreak(to: "odd")
 #counter(page).update(9)
-// 先造几个 heading 供目录收录（的正文会自然提供）
-= 第一章 绪论
-== 1.1 研究背景
-=== 1.1.1 国内研究现状
+#outline-page()
 
+#show: mainmatter.with(header-title: "西安电子科技大学硕士学位论文")
+= 第一章 绪论
+== 研究背景
+=== 国内研究现状
+
+#pagebreak()
 #figure(rect(width: 4cm, height: 2cm), caption: [系统框图])
 #figure(rect(width: 4cm, height: 2cm), caption: [信道模型])
 #figure(table(columns: 2, [参数], [取值]), caption: [仿真参数])
 
 = 第二章 方法
-#pagebreak(to: "odd")
-#outline-page()

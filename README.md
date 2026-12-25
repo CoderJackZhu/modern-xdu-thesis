@@ -1,5 +1,7 @@
 # 西安电子科技大学学位论文 Typst 模板
 
+> An unofficial Typst template for Xidian University (XDU) undergraduate, master's, and doctoral theses, plus proposal, interim, and course report templates (written in Chinese).
+
 用 [Typst](https://typst.app) 排版西安电子科技大学本科毕业设计（论文）、硕士与博士学位论文
 （中文撰写），并提供研究生/本科开题、中期考核和通用课程实验报告入口。论文与行政表使用
 独立入口；`typst init` 的默认模板仍为硕士。
@@ -53,28 +55,29 @@
 
 ## 快速开始
 
-当前版本为 `0.3.2`。Universe 收录进度以 [包页面](https://typst.app/universe/package/modern-xdu-thesis)
+当前版本为 `0.3.3`。Universe 收录进度以 [包页面](https://typst.app/universe/package/modern-xdu-thesis)
 和 [版本提交记录](https://github.com/typst/packages/pulls?q=is%3Apr+modern-xdu-thesis) 为准。
 如果新版本尚未收录，请先按下方步骤注册本地包；新版本可用后，一条命令即可创建项目：
 
 ```bash
-typst init @preview/modern-xdu-thesis:0.3.2 my-thesis   # 硕士（默认模板）
+typst init @preview/modern-xdu-thesis:0.3.3 my-thesis   # 硕士（默认模板）
 cd my-thesis && typst compile thesis.typ                # 编译出 PDF
 ```
 
 本科没有 `[template]` 入口（一个包只能声明一份默认模板，已留给硕士），
-把 [`examples/bachelor-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/examples/bachelor-thesis.typ)
+把 [`examples/bachelor-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/examples/bachelor-thesis.typ)
 复制到自己的项目后编译即可。
 
-`0.3.2` 修正研究生表格字号、长题目折行、多行公式编号、本科双语文献、
-标题复用与作者数组，并为必填字段、固定版面槽位和标题层级提供中文报错。
+`0.3.3` 修正硕博与本科目录印刷页码、研究生目录节号丢失、配套材料填空横线与文字重叠，
+补齐博士与配套材料预览图，并补充英文简介；继续保留 0.3.2 的研究生表格字号、长题目折行、
+多行公式编号、本科双语文献、标题复用、作者数组与输入校验。
 研究生/本科开题、中期考核、课程实验报告及博士支持继续保留。
 博士没有默认 `[template]` 入口，
 从包导入 `doctor-documentclass`（本地源码也可导入 `doctor.typ` 的 `documentclass`），完整示例见
-[`examples/doctor-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/examples/doctor-thesis.typ)：
+[`examples/doctor-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/examples/doctor-thesis.typ)：
 
 ```typst
-#import "@preview/modern-xdu-thesis:0.3.2": doctor-documentclass
+#import "@preview/modern-xdu-thesis:0.3.3": doctor-documentclass
 #let thesis = doctor-documentclass(
   degree: "professional",             // academic / professional
   blind: false,
@@ -108,30 +111,30 @@ Doctor of Philosophy（学术）、工程博士 / Doctor of Engineering（专业
 `domain` 仍用于中文题名页的领域。
 
 博士前置页按官方 Word 的原始文本框锚点重建，主体沿用研究生排版；来源、
-字段与验收边界见 [博士规格](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/docs/博士规格.md)。尚未经过原生 Word 逐像素比对或学校格式检测。
-与 Hubert9982 本科模板的对比和本次三项修正见 [本科模板对比](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/docs/本科模板对比.md)。
+字段与验收边界见 [博士规格](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/docs/博士规格.md)。尚未经过原生 Word 逐像素比对或学校格式检测。
+与 Hubert9982 本科模板的对比和本次三项修正见 [本科模板对比](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/docs/本科模板对比.md)。
 另已抽查六份公开成品（本科、硕士、博士各两份），包括李瑞远2020年158页博士论文；
-来源、文件指纹、测量结果及历史版本差异见 [公开成品交叉核对](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/docs/公开成品交叉核对.md)。
+来源、文件指纹、测量结果及历史版本差异见 [公开成品交叉核对](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/docs/公开成品交叉核对.md)。
 专业博士2026.5专用前置页的公开成品尚未取得，当前依据仍为官网原始Word。
-本次变更与发布说明见 [发布说明](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/docs/发布说明.md)。
+本次变更与发布说明见 [发布说明](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/docs/发布说明.md)。
 
 ### 开题、中期与课程实验报告
 
 配套材料不是学位论文正文，使用独立入口，且不改变论文的默认 `[template]`。完整示例：
 
-- [`examples/proposal-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/examples/proposal-thesis.typ)
+- [`examples/proposal-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/examples/proposal-thesis.typ)
   —— 研究生开题报告，支持 `--input graduate=doctor --input degree=professional`
-- [`examples/interim-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/examples/interim-thesis.typ)
+- [`examples/interim-thesis.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/examples/interim-thesis.typ)
   —— 研究生中期考核报告
-- [`examples/bachelor-proposal.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/examples/bachelor-proposal.typ)
+- [`examples/bachelor-proposal.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/examples/bachelor-proposal.typ)
   —— 本科开题报告
-- [`examples/bachelor-interim.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/examples/bachelor-interim.typ)
+- [`examples/bachelor-interim.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/examples/bachelor-interim.typ)
   —— 本科中期报告
-- [`examples/course-report.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/examples/course-report.typ)
+- [`examples/course-report.typ`](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/examples/course-report.typ)
   —— 通用课程实验报告
 
 ```typst
-#import "@preview/modern-xdu-thesis:0.3.2": proposal-documentclass
+#import "@preview/modern-xdu-thesis:0.3.3": proposal-documentclass
 #let (doc, proposal) = proposal-documentclass(
   graduate: "doctor",
   degree: "professional",
@@ -169,14 +172,14 @@ Doctor of Philosophy（学术）、工程博士 / Doctor of Engineering（专业
 ```
 
 表格依据、字段差异和已知限制见
-[配套材料规格](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/docs/配套材料规格.md) 与
-[配套材料导航](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.2/docs/配套材料导航.md)。
+[配套材料规格](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/docs/配套材料规格.md) 与
+[配套材料导航](https://github.com/CoderJackZhu/modern-xdu-thesis/blob/v0.3.3/docs/配套材料导航.md)。
 开题/中期原表要求 A3 正反套印，本包输出 A4 单页；
 学校研究生管理系统、学院签批和最终格式检测仍需按当期通知完成。课程实验报告入口不是学校
 官方模板，教师已给出模板时应直接使用教师模板。
 
 `dev/pkg-stage.sh` 把仓库挂到 Typst 的本地包目录，模板里的
-`@preview/modern-xdu-thesis:0.3.2` 才能解析到当前工作区。脚本可重复运行，解除用
+`@preview/modern-xdu-thesis:0.3.3` 才能解析到当前工作区。脚本可重复运行，解除用
 `bash dev/pkg-stage.sh --remove`。
 
 ### 在线编辑（typst.app）
@@ -203,7 +206,7 @@ Doctor of Philosophy（学术）、工程博士 / Doctor of Engineering（专业
 `assets/xdu-emblem.png`。然后用调用方构造的 `path(...)` 传给模板：
 
 ```typ
-#import "@preview/modern-xdu-thesis:0.3.2": bachelor
+#import "@preview/modern-xdu-thesis:0.3.3": bachelor
 
 #let (doc, cover, abstract, abstract-en, outline-page, mainmatter,
   appendix, references, acknowledgement) = bachelor.documentclass(

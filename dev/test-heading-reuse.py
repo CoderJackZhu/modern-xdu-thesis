@@ -18,7 +18,7 @@ def main():
         work = Path(directory)
         package = work / "packages/preview/modern-xdu-thesis"
         package.mkdir(parents=True)
-        (package / "0.3.2").symlink_to(ROOT, target_is_directory=True)
+        (package / "0.3.3").symlink_to(ROOT, target_is_directory=True)
         env = dict(os.environ, TYPST_PACKAGE_PATH=str(work / "packages"))
 
         def compile_pdf(name, source, error=None):
@@ -37,11 +37,11 @@ def main():
 
         def entrance(kind, info="(:)", blind=False, degree="academic"):
             if kind == "bachelor":
-                setup = '#import "@preview/modern-xdu-thesis:0.3.2": bachelor\n#let documentclass = bachelor.documentclass\n'
+                setup = '#import "@preview/modern-xdu-thesis:0.3.3": bachelor\n#let documentclass = bachelor.documentclass\n'
                 options = ""
             else:
                 name = "doctor-documentclass" if kind == "doctor" else "documentclass"
-                setup = f'#import "@preview/modern-xdu-thesis:0.3.2": {name} as documentclass\n'
+                setup = f'#import "@preview/modern-xdu-thesis:0.3.3": {name} as documentclass\n'
                 options = f', blind: {str(blind).lower()}, degree: "{degree}"'
             return setup + f"#let t = documentclass(info: {info}{options})\n#show: t.doc\n"
 
